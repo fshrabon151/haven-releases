@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haven — One Browser, Multiple Accounts Side by Side</title>
+  <meta
+    name="description"
+    content="Log into multiple accounts on the same website at the same time — without logging out or creating separate browser profiles. Haven is a clean, ad-free, isolated Windows browser."
+  />
+  <meta property="og:title" content="Haven — One Browser, Multiple Accounts Side by Side" />
+  <meta
+    property="og:description"
+    content="Run 3 Facebook accounts, 2 Gmail inboxes, or multiple client logins side by side under custom names in one clean Windows browser."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-link" aria-label="Haven Home">
+        <img src="icon.png" alt="Haven Logo" class="brand-icon" />
+        <span class="brand-name">Haven</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#why">Why Haven</a>
+        <a href="#features">Features</a>
+        <a href="#workflow">How It Works</a>
+        <a href="#compare">Compare</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#download" class="btn btn-primary btn-sm">Download for Windows</a>
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="mobile-menu-btn"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="mobile-nav hidden">
+      <a href="#why">Why Haven</a>
+      <a href="#features">Features</a>
+      <a href="#workflow">How It Works</a>
+      <a href="#compare">Compare</a>
+      <a href="#download" class="btn btn-primary">Download for Windows</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span>Windows 10 &amp; 11 (64-bit) &bull; No Profile Switching &bull; Auto-Updates Included</span>
+        </div>
+
+        <h1 class="hero-title">
+          Log Into
+          <span class="text-gradient">Multiple Accounts</span>
+          of Any Site &mdash; In One Browser.
+        </h1>
+
+        <p class="hero-subtitle">
+          Have 3 Facebook accounts, 2 Gmail inboxes, or separate client logins? Stop logging out, opening private windows, or juggling multiple browser profiles. <strong>Haven</strong> lets you keep every account logged in side by side under its own custom name — in one clean, ad-free Windows browser.
+        </p>
+
+        <div class="hero-cta">
+          <a id="heroDownloadBtn" href="https://github.com/fshrabon151/haven-releases/releases/latest" class="btn btn-primary btn-lg">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download Haven <span id="heroVersionTag">Latest</span></span>
+          </a>
+          <button id="heroWatchBtn" type="button" class="btn btn-secondary btn-lg">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            <span>Watch 35s Film</span>
+          </button>
+        </div>
+
+        <p class="hero-meta">
+          Windows Setup Installer (.exe) or Portable (.zip) &bull; Works for Facebook, Gmail, Instagram, X, GitHub &amp; any site
+        </p>
+
+        <!-- Custom No-Download Hero Video Showcase -->
+        <div id="heroVideoShowcase" class="hero-video-wrapper" aria-label="Haven 35-second product walkthrough">
+          <div id="videoFrame" class="video-frame">
+            <video
+              id="promoVideo"
+              class="promo-video"
+              preload="metadata"
+              playsinline
+              disablePictureInPicture
+              controlsList="nodownload noplaybackrate"
+              poster="haven-promo-poster.jpg"
+            >
+              <source src="haven-promo.mp4" type="video/mp4" />
+            </video>
+
+            <!-- Protective click layer blocks right-click "Save video as" while enabling click play/pause -->
+            <div id="videoShield" class="video-shield" aria-hidden="true"></div>
+
+            <!-- Centered Play / Replay Trigger -->
+            <button
+              id="videoPlayOverlay"
+              type="button"
+              class="video-play-overlay"
+              aria-label="Play Haven product video"
+            >
+              <span class="video-play-circle">
+                <svg id="overlayPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                </svg>
+                <svg id="overlayReplayIcon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="1 4 1 10 7 10"></polyline>
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+              </span>
+              <span id="overlayLabel" class="video-play-badge">Watch 35s Walkthrough</span>
+            </button>
+
+            <!-- Minimal Floating Glass Pill (Play/Pause, Mute, Replay — No Download) -->
+            <div id="videoHud" class="video-hud hidden" aria-label="Video quick actions">
+              <button id="hudPlayPauseBtn" type="button" class="hud-btn" aria-label="Pause video" title="Play / Pause">
+                <svg id="hudPlaySvg" class="hidden" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"></polygon></svg>
+                <svg id="hudPauseSvg" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+              </button>
+              <button id="hudMuteBtn" type="button" class="hud-btn" aria-label="Mute audio" title="Mute / Unmute">
+                <svg id="hudVolOnSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                <svg id="hudVolOffSvg" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <line x1="23" y1="9" x2="17" y2="15"></line>
+                  <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+              </button>
+              <button id="hudReplayBtn" type="button" class="hud-btn" aria-label="Replay from start" title="Replay">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="1 4 1 10 7 10"></polyline>
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Razor-thin passive progress bar (no native seekbar/download chrome) -->
+            <div class="video-progress-track" aria-hidden="true">
+              <div id="videoProgressFill" class="video-progress-fill"></div>
+            </div>
+          </div>
+          <p class="mockup-caption">
+            See Haven in 35 seconds &mdash; 3 Facebook logins, Gmail, Ad Shield &amp; per-account extensions in <strong>one clean window</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Haven Section (Core Multi-Account Problem -> Fix) -->
+    <section id="why" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">The Core Idea</span>
+          <h2 class="section-title">Why Switch Accounts or Browser Profiles Ever Again?</h2>
+          <p class="section-subtitle">
+            Normal browsers only let you log into one account per site at a time. Haven was built from the ground up to fix that.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="card problem-card">
+            <div class="card-icon danger-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>1. One Account Limit Per Browser</h3>
+            <p>
+              Have 3 Facebook accounts, 2 Instagram pages, or personal + work Gmail? In a normal browser, switching means logging out and logging back in over and over.
+            </p>
+            <div class="solution-line">
+              <strong>Haven Fix:</strong> Run all 3 accounts open side by side in one window — each keeps its own permanent login.
+            </div>
+          </article>
+
+          <article class="card problem-card">
+            <div class="card-icon danger-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <line x1="9" y1="4" x2="9" y2="10"></line>
+                <line x1="15" y1="4" x2="15" y2="10"></line>
+              </svg>
+            </div>
+            <h3>2. Messy Chrome Profiles &amp; Incognito</h3>
+            <p>
+              Creating separate Chrome profiles opens clunky extra windows, and Incognito forgets your login every time you close it.
+            </p>
+            <div class="solution-line">
+              <strong>Haven Fix:</strong> Zero profile setup. Save each account with its own custom name (<code>FB — Personal</code>, <code>FB — Work</code>) on your Start Page.
+            </div>
+          </article>
+
+          <article class="card problem-card">
+            <div class="card-icon danger-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+              </svg>
+            </div>
+            <h3>3. Cookie Tracking &amp; Cross-Site Leaks</h3>
+            <p>
+              Standard tabs share one cookie jar, letting social networks and ad trackers follow you across every site you open.
+            </p>
+            <div class="solution-line">
+              <strong>Haven Fix:</strong> Every saved account and every new browser tab (<code>Ctrl+T</code>) is sandboxed in its own isolated storage.
+            </div>
+          </article>
+
+          <article class="card problem-card">
+            <div class="card-icon danger-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3>4. Ads, Popunders &amp; Key Prompts</h3>
+            <p>
+              Heavy ads slow pages down, popunders break focus, and Windows Security hardware-key popups keep interrupting sign-ins.
+            </p>
+            <div class="solution-line">
+              <strong>Haven Fix:</strong> Ad &amp; Tracker Shield is on by default, paired with an automatic WebAuthn key-prompt guard.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features Section -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Built for Everyday Use</span>
+          <h2 class="section-title">Everything You Need in One Lightweight Browser</h2>
+          <p class="section-subtitle">
+            Not just for social media — use Haven for work dashboards, cloud consoles, email, shopping, or normal daily browsing.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card">
+            <div class="card-icon teal-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3>Unlimited Accounts per Website</h3>
+            <p>
+              Save the same URL as many times as you want under different names. Each saved entry gets its own persistent partition (<code>persist:haven-&lt;slug&gt;</code>).
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="card-icon teal-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <h3>Save Logged-In Tabs With <code>★</code></h3>
+            <p>
+              Log into a new account inside a temporary <code>Ctrl+T</code> tab, click <code>★</code>, give it a name — Haven automatically keeps your login cookies in a permanent slot.
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="card-icon teal-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3>Normal Browser Experience</h3>
+            <p>
+              Type any URL or search query (Google, DuckDuckGo, Bing, or Brave), use <code>Ctrl+F</code> Find in Page, Zoom, Downloads, and Reopen Closed Tab (<code>Ctrl+Shift+T</code>).
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="card-icon teal-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <h3>Always-On Ad &amp; Tracker Shield</h3>
+            <p>
+              Blocks ad networks, trackers, popunders, and banner clutter out of the box across every account and tab.
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="card-icon teal-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+              </svg>
+            </div>
+            <h3>Global Chrome Extensions</h3>
+            <p>
+              Install extensions once from the Chrome Web Store, URL/ID, or <code>.zip</code>/<code>.crx</code> — they work across all accounts without sharing extension data.
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="card-icon teal-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                <polyline points="13 2 13 9 20 9"></polyline>
+              </svg>
+            </div>
+            <h3>Installer or Portable &amp; 100% Local</h3>
+            <p>
+              Install cleanly with Windows shortcuts or run portable from a ZIP. Zero cloud sync, zero telemetry — everything stays on your PC.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="workflow" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">How It Works</span>
+          <h2 class="section-title">3 Accounts, 1 Window, 3 Simple Steps</h2>
+          <p class="section-subtitle">
+            No extra browser profiles, no constant logins.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Install or Extract Haven</h3>
+            <p>
+              Run <code>Haven-Setup-1.0.0.exe</code> for a standard Windows install, or extract <code>Haven-Windows.zip</code> to run portable.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Add &amp; Name Your Accounts</h3>
+            <p>
+              Click <strong>+ Add App</strong> (e.g. <code>FB — Personal</code>, <code>FB — Work</code>, <code>FB — Client</code>) or open a <code>Ctrl+T</code> tab, sign in, and click <code>★</code> to save.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Switch Instantly, Ad-Free</h3>
+            <p>
+              Keep all your accounts open side by side in one clean window and switch effortlessly with <code>Ctrl+Tab</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Comparison</span>
+          <h2 class="section-title">Haven vs. Normal Browsers &amp; Profiles</h2>
+          <p class="section-subtitle">
+            Why Haven makes managing multiple accounts effortless.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>What You Want to Do</th>
+                <th class="highlight-col">Haven</th>
+                <th>Normal Browser</th>
+                <th>Multiple Chrome Profiles</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Stay logged into 3 Facebook/Gmail accounts at once</td>
+                <td class="highlight-col"><span class="check">&#10003;</span> Side by side in 1 window</td>
+                <td><span class="cross">&times;</span> Must log out &amp; re-login</td>
+                <td><span class="partial">~</span> Opens separate heavy windows</td>
+              </tr>
+              <tr>
+                <td>Save each account under its own custom name</td>
+                <td class="highlight-col"><span class="check">&#10003;</span> Speed Dial &amp; <code>★</code></td>
+                <td><span class="cross">&times;</span> Shares same session</td>
+                <td><span class="partial">~</span> Needs profile setup</td>
+              </tr>
+              <tr>
+                <td>Built-in Ad, Tracker &amp; Popunder Blocker</td>
+                <td class="highlight-col"><span class="check">&#10003;</span> On by default</td>
+                <td><span class="partial">~</span> Needs extension</td>
+                <td><span class="cross">&times;</span> Reinstall per profile</td>
+              </tr>
+              <tr>
+                <td>Chrome Extensions across all accounts</td>
+                <td class="highlight-col"><span class="check">&#10003;</span> Install once, isolated</td>
+                <td><span class="cross">&times;</span> Shared global state</td>
+                <td><span class="cross">&times;</span> Must reinstall per profile</td>
+              </tr>
+              <tr>
+                <td>Windows Installer &amp; Portable ZIP included</td>
+                <td class="highlight-col"><span class="check">&#10003;</span> Both included</td>
+                <td><span class="cross">&times;</span> System install only</td>
+                <td><span class="cross">&times;</span> Tied to host browser</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shortcuts & Download CTA Section -->
+    <section id="download" class="section section-alt">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-content">
+            <span class="section-eyebrow">Get Haven</span>
+            <h2 class="cta-title">One Browser. All Your Accounts.</h2>
+            <p class="cta-desc">
+              Download the Windows Installer for one-click setup with automatic updates, or grab the portable ZIP to run anywhere without installation.
+            </p>
+
+            <div class="cta-buttons">
+              <a
+                id="downloadInstallerBtn"
+                href="https://github.com/fshrabon151/haven-releases/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-lg"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span id="installerBtnText">Download Installer (.exe)</span>
+              </a>
+              <a
+                id="downloadPortableBtn"
+                href="https://github.com/fshrabon151/haven-releases/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-lg"
+              >
+                <span id="portableBtnText">Portable (.zip)</span>
+              </a>
+              <a
+                href="https://github.com/fshrabon151/haven-releases/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-lg"
+              >
+                <span>Release Notes</span>
+              </a>
+            </div>
+
+            <div class="build-snippet" aria-label="Latest version status">
+              <code id="latestReleaseMeta">Latest Windows Release &bull; Auto-Updates Enabled</code>
+            </div>
+          </div>
+
+          <div class="shortcuts-card">
+            <h3>Everyday Keyboard Shortcuts</h3>
+            <p class="shortcuts-sub">Fast, familiar browser controls built right in.</p>
+            <div class="shortcut-list">
+              <div class="shortcut-item">
+                <span>New Isolated Session Tab</span>
+                <kbd>Ctrl + T</kbd>
+              </div>
+              <div class="shortcut-item">
+                <span>Focus Address Bar</span>
+                <kbd>Ctrl + L</kbd>
+              </div>
+              <div class="shortcut-item">
+                <span>Save Account / Bookmark</span>
+                <kbd>Ctrl + D</kbd>
+              </div>
+              <div class="shortcut-item">
+                <span>Find in Page</span>
+                <kbd>Ctrl + F</kbd>
+              </div>
+              <div class="shortcut-item">
+                <span>Switch / Close Tabs</span>
+                <kbd>Ctrl + Tab / W</kbd>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="icon.png" alt="Haven" class="footer-icon" />
+        <span><strong>Haven</strong> &mdash; Multi-account isolated browser for Windows.</span>
+      </div>
+      <div class="footer-meta">
+        <span><span id="footerVersionTag">Latest Release</span> &bull; Auto-Updates Included &bull; Windows 10/11 (x64)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
